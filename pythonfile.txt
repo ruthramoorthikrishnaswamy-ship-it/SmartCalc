@@ -1,0 +1,147 @@
+
+# Basic Calculator in Python
+
+num1 = float(input("Enter first number: "))
+operator = input("Enter operator (+, -, *, /): ")
+num2 = float(input("Enter second number: "))
+
+if operator == "+":
+    result = num1 + num2
+    print("Result:", result)
+
+elif operator == "-":
+    result = num1 - num2
+    print("Result:", result)
+
+elif operator == "*":
+    result = num1 * num2
+    print("Result:", result)
+
+elif operator == "/":
+    if num2 != 0:
+        result = num1 / num2
+        print("Result:", result)
+    else:
+        print("Error: Cannot divide by zero!")
+
+else:
+    print("Invalid operator!")
+
+
+import math
+
+# CalcPro - Version 2.0
+
+history = []
+
+def calculator():
+
+    print("\n================================")
+    print("       CALCPRO CALCULATOR")
+    print("          VERSION 2.0")
+    print("================================")
+
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (*)")
+    print("4. Division (/)")
+    print("5. Modulus (%)")
+    print("6. Power (**)")
+    print("7. Square Root")
+    print("8. Percentage")
+    print("9. View History")
+    print("0. Exit")
+
+    while True:
+
+        choice = input("\nSelect an option: ")
+
+        if choice == "0":
+            print("Thank you for using CalcPro!")
+            break
+
+        elif choice == "9":
+            print("\n--- Calculation History ---")
+
+            if not history:
+                print("No calculations yet.")
+            else:
+                for item in history:
+                    print(item)
+
+            continue
+
+        elif choice in ["1", "2", "3", "4", "5", "6", "8"]:
+
+            try:
+                num1 = float(input("Enter first number: "))
+                num2 = float(input("Enter second number: "))
+
+                if choice == "1":
+                    result = num1 + num2
+                    symbol = "+"
+
+                elif choice == "2":
+                    result = num1 - num2
+                    symbol = "-"
+
+                elif choice == "3":
+                    result = num1 * num2
+                    symbol = "*"
+
+                elif choice == "4":
+                    if num2 == 0:
+                        print("Error: Cannot divide by zero!")
+                        continue
+                    result = num1 / num2
+                    symbol = "/"
+
+                elif choice == "5":
+                    if num2 == 0:
+                        print("Error: Cannot use zero!")
+                        continue
+                    result = num1 % num2
+                    symbol = "%"
+
+                elif choice == "6":
+                    result = num1 ** num2
+                    symbol = "**"
+
+                elif choice == "8":
+                    result = (num1 * num2) / 100
+                    symbol = "% of"
+
+                print("Result:", result)
+
+                history.append(
+                    f"{num1} {symbol} {num2} = {result}"
+                )
+
+            except (ValueError, OverflowError):
+                print("Invalid input! Enter valid numbers.")
+
+        elif choice == "7":
+
+            try:
+                number = float(input("Enter a number: "))
+
+                if number < 0:
+                    print("Error: Negative number!")
+                    continue
+
+                result = math.sqrt(number)
+
+                print("Square Root:", result)
+
+                history.append(
+                    f"Square Root of {number} = {result}"
+                )
+
+            except ValueError:
+                print("Invalid number!")
+
+        else:
+            print("Invalid option! Try again.")
+
+
+calculator()
